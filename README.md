@@ -22,6 +22,9 @@ python3 feature_practice.py
 
 # 距離、正規化與第一個 1-NN 分類器
 python3 nearest_neighbor_practice.py
+
+# 新增樣本、未見案例與平手處理
+python3 improve_1nn.py
 ```
 
 ## 檔案導覽
@@ -37,6 +40,7 @@ python3 nearest_neighbor_practice.py
 - `evaluate_detector.py`：用標籤、混淆矩陣及指標評估第四版。
 - `feature_practice.py`：從原始資料建立帶標籤樣本並切分資料。
 - `nearest_neighbor_practice.py`：1-NN 的分階段實作與失敗案例。
+- `improve_1nn.py`：新增正常樣本、測試未見案例及處理距離平手。
 - `notes/01-data-and-python.md`：資料格式與 Python 基礎。
 - `notes/02-detection-rules.md`：四版規則與改良原因。
 - `notes/03-errors-and-lessons.md`：實作中遇到的錯誤與重點。
@@ -48,6 +52,12 @@ python3 nearest_neighbor_practice.py
 - `notes/09-distance-and-nearest-neighbor.md`：距離與最近鄰概念。
 - `notes/10-feature-scaling.md`：不同特徵尺度造成的偏差。
 - `notes/11-first-1nn-classifier.md`：第一個分類器與訓練資料覆蓋。
+- [新增樣本與未見案例](notes/12-new-samples-and-generalization.md)：已見資料與泛化的差別。
+- [距離平手與順序偏差](notes/13-distance-ties.md)：相同距離為何會受排列順序影響。
+- [用 None 處理平手](notes/14-tie-aware-1nn.md)：集合、浮點數比較與無法判定。
+- [預測狀態與判定覆蓋率](notes/15-prediction-status-and-coverage.md)：區分正常、異常與棄答。
+- [已判定正確率與邊界情況](notes/16-selective-accuracy.md)：不同分母、空資料與除以零。
+- [評估函式與 1-NN 整合](notes/17-evaluate-decisions.md)：長度檢查、例外處理與完整範例。
 - `exercises/01-adjacent-windows.md`：下一個練習，不先提供答案。
 
 ## 目前結論
