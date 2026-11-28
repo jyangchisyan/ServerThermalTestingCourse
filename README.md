@@ -28,6 +28,9 @@ python3 improve_1nn.py
 
 # 棄答評估與人工複查前後比較
 python3 prediction_status.py
+
+# 人工誤判與異常三種結果
+python3 review_error_practice.py
 ```
 
 ## 檔案導覽
@@ -45,8 +48,10 @@ python3 prediction_status.py
 - `nearest_neighbor_practice.py`：1-NN 的分階段實作與失敗案例。
 - `improve_1nn.py`：新增正常樣本、測試未見案例及處理距離平手。
 - `decision_evaluation.py`：包含棄答的覆蓋率、正確率與異常偵測率。
+- `decision_reporting.py`：共用評估結果顯示格式。
 - `manual_review.py`：建立待複查清單並回填人工判斷。
 - `prediction_status.py`：比較模型原始結果與人工複查後結果。
+- `review_error_practice.py`：比較人工誤判及成功抓到、漏報、棄答三種結果。
 - `notes/01-data-and-python.md`：資料格式與 Python 基礎。
 - `notes/02-detection-rules.md`：四版規則與改良原因。
 - `notes/03-errors-and-lessons.md`：實作中遇到的錯誤與重點。

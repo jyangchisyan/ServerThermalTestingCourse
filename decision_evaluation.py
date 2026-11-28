@@ -44,17 +44,25 @@ def evaluate_abnormal_decisions(labels, predictions):
     validate_predictions(labels, predictions)
     actual_count = 0
     detected_count = 0
+    missed_count = 0
     abstained_count = 0
     for expected, prediction in zip(labels, predictions):
         if expected:
             actual_count += 1
             if prediction is True:
                 detected_count += 1
+            elif prediction is False:
+                missed_count += 1
             elif prediction is None:
                 abstained_count += 1
+
+    assert actual_count == detected_count + missed_count + abstained_count, (
+        "異常筆數不一致，請檢查計數"
+    )
     return {
         "actual_count": actual_count,
         "detected_count": detected_count,
+        "missed_count": missed_count,
         "abstained_count": abstained_count,
         "detection_rate": optional_percentage(detected_count, actual_count),
     }
