@@ -1,20 +1,8 @@
 """第七課：感知器的加權計分、一次學習更新、完整訓練與未見資料評估。"""
 
-from cooling_data import (
-    BLOCKED_AIRFLOW,
-    FAN_MAXED_STILL_HOT,
-    HEAVY_LOAD_RAMP,
-    HOT_BUT_NORMAL,
-    NORMAL_FAN_CATCHUP,
-    SLOW_FAN_FAILURE,
-    TEMPERATURE_SPIKE,
-    UNSEEN_FAN_CATCHUP,
-    generate_abnormal,
-    generate_normal,
-)
+from course_samples import build_test_rows, build_training_samples
 from cooling_detectors import detect_by_window_rate
 from evaluation import build_confusion_matrix, calculate_metrics, print_summary
-from feature_engineering import make_segment_samples
 from nearest_neighbor import normalize_features
 from perceptron import (
     perceptron_score,
@@ -22,35 +10,6 @@ from perceptron import (
     train_perceptron,
     update_perceptron,
 )
-
-
-def normalized_samples(data, labels):
-    """建立逐段樣本，並把特徵縮放到接近 0～1。"""
-    samples = []
-    for features, label in make_segment_samples(data, labels):
-        samples.append((normalize_features(features), label))
-    return samples
-
-
-def build_training_samples():
-    """訓練資料：每一段都人工標好正常（False）或異常（True）。"""
-    return (
-        normalized_samples(generate_normal(), [False, False])
-        + normalized_samples(generate_abnormal(), [True, True])
-        + normalized_samples(HOT_BUT_NORMAL, [False, False])
-        + normalized_samples(BLOCKED_AIRFLOW, [True, True])
-        # 溫度尖峰：上升段異常，回落段正常。
-        + normalized_samples(TEMPERATURE_SPIKE, [True, False])
-        + normalized_samples(NORMAL_FAN_CATCHUP, [False, False])
-    )
-
-
-TEST_CASES = [
-    ("風扇緩慢失效", SLOW_FAN_FAILURE, [True, True]),
-    ("高負載逐步升溫", HEAVY_LOAD_RAMP, [False, False]),
-    ("未見的風扇追上", UNSEEN_FAN_CATCHUP, [False, False]),
-    ("風扇全速仍過熱", FAN_MAXED_STILL_HOT, [True, True]),
-]
 
 
 def rounded(values):
@@ -120,15 +79,13 @@ def stage_four_unseen(weights, bias):
     rule_predictions = []
     perceptron_predictions = []
 
-    for name, data, segment_labels in TEST_CASES:
-        samples = normalized_samples(data, segment_labels)
-        for index, (features, label) in enumerate(samples):
-            rule = detect_by_window_rate(data[index:index + 2])
-            learned = predict_perceptron(weights, bias, features)
-            labels.append(label)
-            rule_predictions.append(rule)
-            perceptron_predictions.append(learned)
-            print(f"{name} 第 {index + 1} 段 答案：{label} 規則：{rule} 感知器：{learned}")
+    for name, index, segment, features, label in build_test_rows():
+        rule = detect_by_window_rate(segment)
+        learned = predict_perceptron(weights, bias, features)
+        labels.append(label)
+        rule_predictions.append(rule)
+        perceptron_predictions.append(learned)
+        print(f"{name} 第 {index + 1} 段 答案：{label} 規則：{rule} 感知器：{learned}")
 
     print("\n第四版逐段規則")
     matrix = build_confusion_matrix(labels, rule_predictions)

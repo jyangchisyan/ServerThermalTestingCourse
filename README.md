@@ -1,6 +1,6 @@
 # 簡化伺服器散熱異常偵測器
 
-這是從零開始的深度學習實作課程，目前進行到第七課：感知器。仍然只使用 Python 標準函式庫，從手寫規則、評估指標、1-NN，一路走到第一個會自己調整權重的模型。
+這是從零開始的深度學習實作課程，目前進行到第八課：邏輯迴歸。仍然只使用 Python 標準函式庫，從手寫規則、評估指標、1-NN，一路走到會自己調整權重、並輸出機率的模型。
 
 ## 執行
 
@@ -34,6 +34,9 @@ python3 review_error_practice.py
 
 # 感知器：加權計分、學習規則與未見資料評估
 python3 perceptron_practice.py
+
+# 邏輯迴歸：機率、損失、梯度下降與信心棄答
+python3 logistic_practice.py
 ```
 
 ## 檔案導覽
@@ -57,6 +60,9 @@ python3 perceptron_practice.py
 - `review_error_practice.py`：比較人工誤判及成功抓到、漏報、棄答三種結果。
 - `perceptron.py`：感知器的加權分數、預測、學習規則與訓練迴圈。
 - `perceptron_practice.py`：感知器四個階段的示範，並與第四版規則比較。
+- `course_samples.py`：第七課起共用的正規化訓練樣本與未見測試情境。
+- `logistic_regression.py`：sigmoid、損失函數、梯度下降訓練與棄答預測。
+- `logistic_practice.py`：邏輯迴歸六個階段的示範，並與感知器比較。
 - `notes/01-data-and-python.md`：資料格式與 Python 基礎。
 - `notes/02-detection-rules.md`：四版規則與改良原因。
 - `notes/03-errors-and-lessons.md`：實作中遇到的錯誤與重點。
@@ -76,11 +82,16 @@ python3 perceptron_practice.py
 - [評估函式與 1-NN 整合](notes/17-evaluate-decisions.md)：長度檢查、例外處理與完整範例。
 - [感知器就是加權計分](notes/18-perceptron-weighted-score.md)：權重、偏差與決策邊界。
 - [感知器如何從錯誤中學習](notes/19-perceptron-learning-rule.md)：學習規則、收斂與未見資料。
+- [邏輯迴歸的機率與損失](notes/20-logistic-probability-and-loss.md)：sigmoid、log 損失與數值細節。
+- [訓練邏輯迴歸與模型信心](notes/21-logistic-training-and-confidence.md)：梯度下降、未見資料與過度自信。
 - `exercises/01-adjacent-windows.md`：逐段檢查相鄰資料的練習。
 - `exercises/02-perceptron-new-sample.md`：新增樣本後重新訓練感知器，不先提供答案。
+- `exercises/03-logistic-threshold.md`：調整邏輯迴歸門檻，觀察誤報與漏報的取捨。
 
 ## 目前結論
 
 單看溫度容易誤報；只比較頭尾又可能漏掉中途尖峰。第四版能抓到中途暴升，但在「風扇稍慢後追上」的新資料上仍會誤報。這正是後續需要更多資料、特徵與機器學習方法的原因。
 
 感知器從資料中自己學到「升溫快可疑、風扇加速較正常」，修好了這個誤報；但它也因為訓練資料缺少「風扇全速仍過熱」而產生漏報。模型的能力受限於訓練資料的覆蓋範圍。
+
+邏輯迴歸改用機率表達信心，但同樣漏掉這個案例；訓練越久，它越有把握地答錯。模型的機率是自己的信心，不等於真正答對的機率。
