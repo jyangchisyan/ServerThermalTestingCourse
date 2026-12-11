@@ -1,6 +1,6 @@
 # 簡化伺服器散熱異常偵測器
 
-這是從零開始的深度學習實作課程，目前進行到第八課：邏輯迴歸。仍然只使用 Python 標準函式庫，從手寫規則、評估指標、1-NN，一路走到會自己調整權重、並輸出機率的模型。
+這是從零開始的深度學習實作課程，目前進行到第九課：神經網路。仍然只使用 Python 標準函式庫，從手寫規則、評估指標、1-NN，一路走到能用反向傳遞自己學習的小型神經網路。
 
 ## 執行
 
@@ -37,6 +37,9 @@ python3 perceptron_practice.py
 
 # 邏輯迴歸：機率、損失、梯度下降與信心棄答
 python3 logistic_practice.py
+
+# 神經網路：直線分不開的資料、隱藏層與反向傳遞
+python3 neural_network_practice.py
 ```
 
 ## 檔案導覽
@@ -60,9 +63,11 @@ python3 logistic_practice.py
 - `review_error_practice.py`：比較人工誤判及成功抓到、漏報、棄答三種結果。
 - `perceptron.py`：感知器的加權分數、預測、學習規則與訓練迴圈。
 - `perceptron_practice.py`：感知器四個階段的示範，並與第四版規則比較。
-- `course_samples.py`：第七課起共用的正規化訓練樣本與未見測試情境。
+- `course_samples.py`：第七課起共用的訓練樣本與未見測試情境，包含第九課的兩特徵資料。
 - `logistic_regression.py`：sigmoid、損失函數、梯度下降訓練與棄答預測。
 - `logistic_practice.py`：邏輯迴歸六個階段的示範，並與感知器比較。
+- `neural_network.py`：一層隱藏層的神經網路，包含前向傳遞與反向傳遞。
+- `neural_network_practice.py`：文字地圖、手動網路、訓練網路與隨機起點比較。
 - `notes/01-data-and-python.md`：資料格式與 Python 基礎。
 - `notes/02-detection-rules.md`：四版規則與改良原因。
 - `notes/03-errors-and-lessons.md`：實作中遇到的錯誤與重點。
@@ -84,9 +89,12 @@ python3 logistic_practice.py
 - [感知器如何從錯誤中學習](notes/19-perceptron-learning-rule.md)：學習規則、收斂與未見資料。
 - [邏輯迴歸的機率與損失](notes/20-logistic-probability-and-loss.md)：sigmoid、log 損失與數值細節。
 - [訓練邏輯迴歸與模型信心](notes/21-logistic-training-and-confidence.md)：梯度下降、未見資料與過度自信。
+- [一條直線不夠用](notes/22-why-neural-networks.md)：風扇暴衝、XOR 問題與隱藏層。
+- [反向傳遞](notes/23-backpropagation.md)：責任分配、隨機起點、局部最小值與沒有資料的區域。
 - `exercises/01-adjacent-windows.md`：逐段檢查相鄰資料的練習。
 - `exercises/02-perceptron-new-sample.md`：新增樣本後重新訓練感知器，不先提供答案。
 - `exercises/03-logistic-threshold.md`：調整邏輯迴歸門檻，觀察誤報與漏報的取捨。
+- `exercises/04-neural-network-cool-down.md`：加入降溫資料，觀察隱藏神經元數量與隨機起點的影響。
 
 ## 目前結論
 
@@ -95,3 +103,5 @@ python3 logistic_practice.py
 感知器從資料中自己學到「升溫快可疑、風扇加速較正常」，修好了這個誤報；但它也因為訓練資料缺少「風扇全速仍過熱」而產生漏報。模型的能力受限於訓練資料的覆蓋範圍。
 
 邏輯迴歸改用機率表達信心，但同樣漏掉這個案例；訓練越久，它越有把握地答錯。模型的機率是自己的信心，不等於真正答對的機率。
+
+當異常分布在正常資料的兩側（溫度升而風扇不動、風扇暴衝而溫度不變），一條直線無法分開，邏輯迴歸只答對 7 / 16。一層隱藏層的神經網路能組合多條直線解決這個問題，但在沒有訓練資料的區域，它的判斷仍然不可靠。
