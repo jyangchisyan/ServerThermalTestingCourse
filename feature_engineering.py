@@ -39,3 +39,18 @@ def split_samples(samples, train_size, seed=42):
     train_samples = shuffled_samples[:train_size]
     test_samples = shuffled_samples[train_size:]
     return train_samples, test_samples
+
+
+def make_segment_samples(data, labels):
+    """每一段相鄰資料各自指定標籤，回傳（特徵向量, 標籤）樣本。
+
+    例如溫度尖峰資料：上升段是異常，回落段是正常。
+    """
+    if len(labels) != len(data) - 1:
+        raise ValueError("標籤數必須等於資料筆數減一")
+
+    samples = []
+    for index in range(len(data) - 1):
+        features = extract_features(data[index], data[index + 1])
+        samples.append((features, labels[index]))
+    return samples

@@ -1,6 +1,6 @@
 # 簡化伺服器散熱異常偵測器
 
-這是從零開始的深度學習實作課程第一課。目前還沒有使用深度學習；我們先用 Python 標準函式庫理解資料、規則、誤報與漏報。
+這是從零開始的深度學習實作課程，目前進行到第七課：感知器。仍然只使用 Python 標準函式庫，從手寫規則、評估指標、1-NN，一路走到第一個會自己調整權重的模型。
 
 ## 執行
 
@@ -31,6 +31,9 @@ python3 prediction_status.py
 
 # 人工誤判與異常三種結果
 python3 review_error_practice.py
+
+# 感知器：加權計分、學習規則與未見資料評估
+python3 perceptron_practice.py
 ```
 
 ## 檔案導覽
@@ -52,6 +55,8 @@ python3 review_error_practice.py
 - `manual_review.py`：建立待複查清單並回填人工判斷。
 - `prediction_status.py`：比較模型原始結果與人工複查後結果。
 - `review_error_practice.py`：比較人工誤判及成功抓到、漏報、棄答三種結果。
+- `perceptron.py`：感知器的加權分數、預測、學習規則與訓練迴圈。
+- `perceptron_practice.py`：感知器四個階段的示範，並與第四版規則比較。
 - `notes/01-data-and-python.md`：資料格式與 Python 基礎。
 - `notes/02-detection-rules.md`：四版規則與改良原因。
 - `notes/03-errors-and-lessons.md`：實作中遇到的錯誤與重點。
@@ -69,8 +74,13 @@ python3 review_error_practice.py
 - [預測狀態與判定覆蓋率](notes/15-prediction-status-and-coverage.md)：區分正常、異常與棄答。
 - [已判定正確率與邊界情況](notes/16-selective-accuracy.md)：不同分母、空資料與除以零。
 - [評估函式與 1-NN 整合](notes/17-evaluate-decisions.md)：長度檢查、例外處理與完整範例。
-- `exercises/01-adjacent-windows.md`：下一個練習，不先提供答案。
+- [感知器就是加權計分](notes/18-perceptron-weighted-score.md)：權重、偏差與決策邊界。
+- [感知器如何從錯誤中學習](notes/19-perceptron-learning-rule.md)：學習規則、收斂與未見資料。
+- `exercises/01-adjacent-windows.md`：逐段檢查相鄰資料的練習。
+- `exercises/02-perceptron-new-sample.md`：新增樣本後重新訓練感知器，不先提供答案。
 
 ## 目前結論
 
 單看溫度容易誤報；只比較頭尾又可能漏掉中途尖峰。第四版能抓到中途暴升，但在「風扇稍慢後追上」的新資料上仍會誤報。這正是後續需要更多資料、特徵與機器學習方法的原因。
+
+感知器從資料中自己學到「升溫快可疑、風扇加速較正常」，修好了這個誤報；但它也因為訓練資料缺少「風扇全速仍過熱」而產生漏報。模型的能力受限於訓練資料的覆蓋範圍。
